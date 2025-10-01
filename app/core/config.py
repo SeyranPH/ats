@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str
     POSTGRES_PORT: int
     APP_PORT: int
+    MCP_URL: str
+    OPENAI_API_KEY: str
 
     class Config:
         env_file = ".env"

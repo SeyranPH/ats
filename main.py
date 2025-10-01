@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.middleware.auth_middleware import AuthMiddleware
 from app.modules.user.routes import router as user_router
+from app.modules.cv.routes import router as cv_router
 
 app = FastAPI(
     title="ATS API",
@@ -12,7 +13,6 @@ app = FastAPI(
     openapi_url="/openapi.json"
 )
 
-# Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -23,6 +23,7 @@ app.add_middleware(
 
 app.add_middleware(AuthMiddleware)
 app.include_router(user_router)
+app.include_router(cv_router)
 
 @app.get("/")
 async def root():
